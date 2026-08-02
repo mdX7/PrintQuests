@@ -114,6 +114,7 @@ end
 local isReady = false
 local lastQueryTime = 0
 local QUERY_THROTTLE_INTERVAL = 0.25 -- in seconds
+local queryTimer
 local function ThrottledQueryCompletedQuests()
     if not isReady then
         return
@@ -122,6 +123,11 @@ local function ThrottledQueryCompletedQuests()
     if currentTime - lastQueryTime > QUERY_THROTTLE_INTERVAL then
         QueryCompletedQuests(false)
         lastQueryTime = currentTime
+	elseif not queryTimer then
+		queryTimer = C_Timer.NewTimer(QUERY_THROTTLE_INTERVAL, function()
+			queryTimer = nil
+			ThrottledQueryCompletedQuests()
+		end)
     end
 end
 
