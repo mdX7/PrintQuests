@@ -2581,3 +2581,32 @@ PrintQuests.ConfidentlyNamedTrackingQuests = {
     [96375] = "Val Rare: The Horror Below (ResetByScheduler 1h, account reward)",
     [96465] = "Val Rare: Shadowguard Destroyer (ResetByScheduler 1h, account reward)",
 }
+
+PrintQuests.IgnoredQuests = {
+    [94713] = true, 
+    [94714] = true, 
+    [94717] = true, 
+    [94718] = true, 
+    [94720] = true, 
+    [94721] = true, 
+    [95003] = true, 
+    [94763] = true, 
+    [94761] = true, 
+    [94758] = true, 
+    [94757] = true, 
+    [94753] = true, 
+    [94752] = true, 
+    [94751] = true, 
+    [94731] = true, 
+    [94725] = true, 
+    [94722] = true, 
+    [94719] = true, 
+    [94711] = true, 
+    [94708] = true, 
+    [94728] = true, 
+    [92857] = true, -- Ta'readon's Mount Voucher
+    [94759] = true, 
+    [94760] = true, 
+    [94762] = true, 
+    [95044] = true,
+}
