@@ -17,6 +17,7 @@ frame:RegisterEvent("QUEST_TURNED_IN")
 frame:RegisterEvent("QUEST_REMOVED")
 frame:RegisterEvent("QUEST_WATCH_UPDATE")
 frame:RegisterEvent("QUEST_LOG_UPDATE")
+frame:RegisterEvent("UNIT_QUEST_LOG_CHANGED")
 
 local questEvents = { "accepted", "completed", "turned in", "rewarded", "removed", "reverted" }
 
@@ -123,13 +124,15 @@ local function ThrottledQueryCompletedQuests()
     if currentTime - lastQueryTime > QUERY_THROTTLE_INTERVAL then
         QueryCompletedQuests(false)
         lastQueryTime = currentTime
-	elseif not queryTimer then
-		queryTimer = C_Timer.NewTimer(QUERY_THROTTLE_INTERVAL, function()
-			queryTimer = nil
-			ThrottledQueryCompletedQuests()
-		end)
+    elseif not queryTimer then
+        queryTimer = C_Timer.NewTimer(QUERY_THROTTLE_INTERVAL, function()
+            queryTimer = nil
+            ThrottledQueryCompletedQuests()
+        end)
     end
 end
+
+local questWatchUpdates = {}
 
 frame:SetScript("OnEvent", function(self, event, ...)
     if event == "PLAYER_ENTERING_WORLD" then
@@ -157,11 +160,21 @@ frame:SetScript("OnEvent", function(self, event, ...)
         ThrottledQueryCompletedQuests()
     elseif event == "QUEST_WATCH_UPDATE" then
         local questID = ...
-        C_Timer.After(0.1, function()
-            if C_QuestLog.ReadyForTurnIn(questID) then
-                PrintQuest("completed", questID)
+		-- quest completion status returned by C_QuestLog.ReadyForTurnIn is not updated until UNIT_QUEST_LOG_CHANGED
+        questWatchUpdates[questID] = true;
+    elseif event == "UNIT_QUEST_LOG_CHANGED" then
+        local unitTarget = ...
+        if unitTarget == "player" then
+            local anyCompleted = false
+            for questID, _ in pairs(questWatchUpdates) do
+                if C_QuestLog.ReadyForTurnIn(questID) then
+                    PrintQuest("completed", questID)
+                end
+            end
+            questWatchUpdates = {}
+            if anyCompleted then
                 ThrottledQueryCompletedQuests()
             end
-        end)
+        end
     end
 end)
