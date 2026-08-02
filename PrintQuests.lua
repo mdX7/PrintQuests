@@ -1,4 +1,11 @@
 PrintQuests = {}
+
+PrintQuestsSavedData = {
+    completedQuests = {
+    },
+    firstRun = true
+}
+
 local frame = CreateFrame("Frame")
 
 frame:RegisterEvent("PLAYER_ENTERING_WORLD")
@@ -53,47 +60,48 @@ local function PrintQuest(printType, questID)
     end
 end
 
-local completedQuests = {}
-
-local function QueryCompletedQuests(isInitialLogin)
+local function QueryCompletedQuests(suppressOutput)
     local currentCompletedQuests = {}
     local completedQuestIDs = C_QuestLog.GetAllCompletedQuestIDs()
     if completedQuestIDs then
         for _, questID in ipairs(completedQuestIDs) do
             currentCompletedQuests[questID] = true
-            if not isInitialLogin then
-                if not completedQuests[questID] then
+            if not suppressOutput then
+                if not PrintQuestsSavedData.completedQuests[questID] then
                     PrintQuest("rewarded", questID)
                 end
             end
         end
     end
-    if not isInitialLogin then
-        for questID, _ in pairs(completedQuests) do
+    if not suppressOutput then
+        for questID, _ in pairs(PrintQuestsSavedData.completedQuests) do
             if not currentCompletedQuests[questID] then
                 PrintQuest("reverted", questID)
             end
         end
     end
-    completedQuests = currentCompletedQuests
+    PrintQuestsSavedData.completedQuests = currentCompletedQuests
 end
 
+local isReady = false
 local lastQueryTime = 0
 local QUERY_THROTTLE_INTERVAL = 0.25 -- in seconds
 local function ThrottledQueryCompletedQuests()
+    if not isReady then
+        return 
+    end
     local currentTime = GetTime()
     if currentTime - lastQueryTime > QUERY_THROTTLE_INTERVAL then
-        QueryCompletedQuests()
+        QueryCompletedQuests(false)
         lastQueryTime = currentTime
     end
 end
 
 frame:SetScript("OnEvent", function(self, event, ...)
     if event == "PLAYER_ENTERING_WORLD" then
-        local isInitialLogin, isReloadingUi = ...
-        if isInitialLogin then
-            QueryCompletedQuests(isInitialLogin)
-        end
+        QueryCompletedQuests(PrintQuestsSavedData.firstRun)
+        PrintQuestsSavedData.firstRun = false
+        isReady = true
     elseif event == "CRITERIA_UPDATE" or event == "QUEST_LOG_UPDATE" then
         ThrottledQueryCompletedQuests()
     elseif event == "QUEST_ACCEPTED" then

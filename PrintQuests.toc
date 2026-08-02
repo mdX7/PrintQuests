@@ -5,6 +5,7 @@
 ## Notes: Prints quests in chat
 ## Author: ModoX
 ## IconTexture: Interface\ICONS\Ability_druid_maul
+## SavedVariablesPerCharacter: PrintQuestsSavedData
 
 PrintQuests.lua
 TrackingQuests.lua
