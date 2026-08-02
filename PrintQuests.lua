@@ -9,6 +9,7 @@ PrintQuestsSavedData = {
 local frame = CreateFrame("Frame")
 
 frame:RegisterEvent("PLAYER_ENTERING_WORLD")
+frame:RegisterEvent("QUEST_DATA_LOAD_RESULT")
 frame:RegisterEvent("CRITERIA_UPDATE")
 frame:RegisterEvent("QUEST_ACCEPTED")
 frame:RegisterEvent("QUEST_TURNED_IN")
@@ -16,22 +17,73 @@ frame:RegisterEvent("QUEST_REMOVED")
 frame:RegisterEvent("QUEST_WATCH_UPDATE")
 frame:RegisterEvent("QUEST_LOG_UPDATE")
 
+local questEvents = { "accepted", "completed", "turned in", "rewarded", "removed", "reverted" }
+
+local printQueue = {}
+
+local function GetQuestMessageData(questID)
+    local questName = C_QuestLog.GetTitleForQuestID(questID)
+    if questName then
+        return { id = questID, color = "FF00FF00", name = questName, prefix = "", nameFromServer = true }
+    elseif PrintQuests.ConfidentlyNamedTrackingQuests[questID] then
+        return { id = questID, color = "FF00FF00", name = PrintQuests.ConfidentlyNamedTrackingQuests[questID], prefix = "TRACKING ", nameFromServer = false }
+    elseif PrintQuests.UnsurelyNamedTrackingQuests[questID] then
+        return { id = questID, color = "FFFFFF00", name = PrintQuests.UnsurelyNamedTrackingQuests[questID], prefix = "TRACKING ", nameFromServer = false }
+    else
+        return { id = questID, color = "FFFF0000", name = "(Tracking)", prefix = "", nameFromServer = false }
+    end
+end
+
+local function DoPrintQuest(printType, messageData)
+    print("Quest ".. printType ..": |c" .. messageData.color .. messageData.prefix .. messageData.name .. "|r (ID: " .. messageData.id .. ")")
+end
+
+local function ProcessPrintQuestQueuedItem(questID, success)
+    local questStatus = printQueue[questID]
+    if not questStatus then
+        return
+    end
+
+    if success then
+        local messageData = GetQuestMessageData(questID);
+        for _, printType in ipairs(questEvents) do
+            if questStatus[printType] then
+                DoPrintQuest(printType, messageData)
+            end
+        end
+    end
+
+    printQueue[questID] = nil
+end
+
 local function PrintQuest(printType, questID)
     -- dont print quests which are spammed since 12.0.0
     if PrintQuests.IgnoredQuests[questID] then
         return
     end
 
-    local questName = C_QuestLog.GetTitleForQuestID(questID)
+    -- print whatever we have immediately to make it easier to associate what happens ingame with the quest
+    local messageData = GetQuestMessageData(questID);
+    DoPrintQuest(printType, messageData)
 
-    if questName then
-        print("Quest ".. printType ..": |cFF00FF00" .. questName .. "|r (ID: " .. questID .. ")")
-    elseif PrintQuests.ConfidentlyNamedTrackingQuests[questID] then
-        print("Quest ".. printType ..": |cFF00FF00TRACKING " .. PrintQuests.ConfidentlyNamedTrackingQuests[questID] .. "|r (ID: " .. questID .. ")")
-    elseif PrintQuests.UnsurelyNamedTrackingQuests[questID] then
-        print("Quest ".. printType ..": |cFFFFFF00TRACKING " .. PrintQuests.UnsurelyNamedTrackingQuests[questID] .. "|r (ID: " .. questID .. ")")
-    else
-        print("Quest ".. printType .." |cFFFF0000(Tracking)|r: (ID: " .. questID .. ")")
+    if not messageData.nameFromServer then
+        local isAlreadyInQueue = true
+        local questStatus = printQueue[questID]
+        if not questStatus then
+            questStatus = {}
+            printQueue[questID] = questStatus
+            isAlreadyInQueue = false
+        end
+
+        questStatus[printType] = true
+
+        if not isAlreadyInQueue then
+            C_QuestLog.RequestLoadQuestByID(questID)
+            -- Timeout fallback after 20 seconds
+            C_Timer.After(20, function()
+                ProcessPrintQuestQueuedItem(questID, false)
+            end)
+        end
     end
 end
 
@@ -79,6 +131,9 @@ frame:SetScript("OnEvent", function(self, event, ...)
         isReady = true
     elseif event == "CRITERIA_UPDATE" or event == "QUEST_LOG_UPDATE" then
         ThrottledQueryCompletedQuests()
+    elseif event == "QUEST_DATA_LOAD_RESULT" then
+        local questID, success = ...
+        ProcessPrintQuestQueuedItem(questID, success)
     elseif event == "QUEST_ACCEPTED" then
         local questID = ...
         PrintQuest("accepted", questID)
