@@ -9,6 +9,7 @@ PrintQuestsSavedData = {
 local frame = CreateFrame("Frame")
 
 frame:RegisterEvent("PLAYER_ENTERING_WORLD")
+frame:RegisterEvent("PLAYER_LEAVING_WORLD")
 frame:RegisterEvent("QUEST_DATA_LOAD_RESULT")
 frame:RegisterEvent("CRITERIA_UPDATE")
 frame:RegisterEvent("QUEST_ACCEPTED")
@@ -115,7 +116,7 @@ local lastQueryTime = 0
 local QUERY_THROTTLE_INTERVAL = 0.25 -- in seconds
 local function ThrottledQueryCompletedQuests()
     if not isReady then
-        return 
+        return
     end
     local currentTime = GetTime()
     if currentTime - lastQueryTime > QUERY_THROTTLE_INTERVAL then
@@ -129,6 +130,8 @@ frame:SetScript("OnEvent", function(self, event, ...)
         QueryCompletedQuests(PrintQuestsSavedData.firstRun)
         PrintQuestsSavedData.firstRun = false
         isReady = true
+    elseif event == "PLAYER_LEAVING_WORLD" then
+        isReady = false;
     elseif event == "CRITERIA_UPDATE" or event == "QUEST_LOG_UPDATE" then
         ThrottledQueryCompletedQuests()
     elseif event == "QUEST_DATA_LOAD_RESULT" then
