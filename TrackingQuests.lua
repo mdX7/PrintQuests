@@ -948,13 +948,16 @@ PrintQuests.ConfidentlyNamedTrackingQuests = {
     [88481] = "Mining: First Umbral Tin Seam looted",
     [88478] = "Mining: First Rich Umbral Tin looted",
     [88488] = "Mining: First Lightfused Umbral Tin looted",
+    [97226] = "Mining: First Cursed Refulgent Copper looted",
+    [97227] = "Mining: First Cursed Umbral Tin looted",
+    [97228] = "Mining: First Cursed Brilliant Silver looted",
     [88673] = "Mining: Igneous Rock Specimen 1/5 looted (weekly)",
     [88674] = "Mining: Igneous Rock Specimen 2/5 looted (weekly)",
     [88675] = "Mining: Igneous Rock Specimen 3/5 looted (weekly)",
     [88676] = "Mining: Igneous Rock Specimen 4/5 looted (weekly)",
     [88677] = "Mining: Igneous Rock Specimen 5/5 looted (weekly)",
     [88678] = "Mining: Septarian Nodule looted",
-    [92187] = "Mining Book: Echo of Abundance: Mining used",
+    [92187] = "Mining: Echo of Abundance: Mining used",
     [95135] = "Mining: Thalassian Treatise on Mining used (weekly)",
 
     -- -----------------------------------------------------------------------------------------------------------------------
