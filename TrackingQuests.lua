@@ -881,6 +881,7 @@ PrintQuests.ConfidentlyNamedTrackingQuests = {
     [93528] = "Alchemy: Lightbloomed Spore Sample looted (weekly)",
     [93529] = "Alchemy: Aged Cruor looted (weekly)",
     [95127] = "Alchemy: Thalassian Treatise on Alchemy used (weekly)",
+    [96459] = "Alchemy: Demystifyin': Alchemy used",
 
     -- -----------------------------------------------------------------------------------------------------------------------
     -- Blacksmithing
@@ -890,6 +891,8 @@ PrintQuests.ConfidentlyNamedTrackingQuests = {
     [93530] = "Blacksmithing: Thalassian Whestone looted (weekly)",
     [93531] = "Blacksmithing: Infused Quenching Oil looted (weekly)",
     [95128] = "Blacksmithing: Thalassian Treatise on Blacksmithing used (weekly)",
+    [93795] = "Blacksmithing: Beyond the Event Horizon: Blacksmithing used",
+    [96511] = "Blacksmithing: Demystifyin': Blacksmithing used",
 
     -- -----------------------------------------------------------------------------------------------------------------------
     -- Mining
@@ -959,6 +962,7 @@ PrintQuests.ConfidentlyNamedTrackingQuests = {
     [88678] = "Mining: Septarian Nodule looted",
     [92187] = "Mining: Echo of Abundance: Mining used",
     [95135] = "Mining: Thalassian Treatise on Mining used (weekly)",
+    [96518] = "Mining: Demystifyin': Mining used",
 
     -- -----------------------------------------------------------------------------------------------------------------------
     -- Enchanting
@@ -980,6 +984,7 @@ PrintQuests.ConfidentlyNamedTrackingQuests = {
     [95129] = "Enchanting: Thalassian Treatise on Enchanting used (weekly)",
     [93532] = "Enchanting: Voidstorm Ashes looted (weekly)",
     [93533] = "Enchanting: Lost Thalassian Vellum looted (weekly)",
+    [96512] = "Enchanting: Demystifyin': Enchanting used",
 
     -- -----------------------------------------------------------------------------------------------------------------------
     -- Engineering
@@ -1026,8 +1031,10 @@ PrintQuests.ConfidentlyNamedTrackingQuests = {
     [81307] = "Engineering First Time Craft: Blasting Bracers",
     [86630] = "Engineering: Wormhole Generator: Undermine unlocked",
     [95138] = "Engineering: Thalassian Treatise on Engineering used (weekly)",
-    [93535] = "Engineering: Dawn Capacitor looted",
-    [93534] = "Engineering: Dance Gear looted",
+    [93535] = "Engineering: Dawn Capacitor looted (weekly)",
+    [93534] = "Engineering: Dance Gear looted (weekly)",
+    [93796] = "Engineering: Beyond the Event Horizon: Engineering used",
+    [96513] = "Engineering: Demystifyin': Engineering used",
 
     -- -----------------------------------------------------------------------------------------------------------------------
     -- Fishing
@@ -1110,6 +1117,7 @@ PrintQuests.ConfidentlyNamedTrackingQuests = {
     [87745] = "Herbalism: First Primal Azeroot looted",
     [87746] = "Herbalism: First Voidbound Azeroot looted",
     [87747] = "Herbalism: First Argentleaf looted",
+    [87748] = "Herbalism: First Lush Argentleaf looted",
     [87749] = "Herbalism: First Lightfused Argentleaf looted",
     [87750] = "Herbalism: First Wild Argentleaf looted",
     [87751] = "Herbalism: First Primal Argentleaf looted",
@@ -1127,6 +1135,7 @@ PrintQuests.ConfidentlyNamedTrackingQuests = {
     [81429] = "Herbalism: Thalassian Phoenix Plume 5/5 looted (weekly)",
     [81430] = "Herbalism: Thalassian Phoenix Tail looted (weekly)",
     [95130] = "Herbalism: Thalassian Treatise on Herbalism used (weekly)",
+    [92174] = "Herbalism: Echo of Abundance: Herbalism used",
 
     -- -----------------------------------------------------------------------------------------------------------------------
     -- Inscription
@@ -1134,6 +1143,8 @@ PrintQuests.ConfidentlyNamedTrackingQuests = {
     [95131] = "Inscription: Thalassian Treatise on Inscription used (weekly)",
     [93536] = "Inscription: Brilliant Phoenix Ink looted (weekly)",
     [93537] = "Inscription: Loa-Blessed Rune looted (weekly)",
+    [93412] = "Inscription: Traditions of the Haranir: Inscription",
+    [96515] = "Inscription: Demystifyin': Inscription used",
 
     -- -----------------------------------------------------------------------------------------------------------------------
     -- Jewelcrafting
@@ -1150,6 +1161,7 @@ PrintQuests.ConfidentlyNamedTrackingQuests = {
     [95133] = "Jewelcrafting: Thalassian Treatise on Jewelcrafting used (weekly)",
     [93538] = "Jewelcrafting: Void-Touched Eversong Diamond Fragments looted (weekly)",
     [93539] = "Jewelcrafting: Harandar Stone Sample looted (weekly)",
+    [96516] = "Jewelcrafting: Demystifyin': Jewelcrafting used",
 
     -- -----------------------------------------------------------------------------------------------------------------------
     -- Leatherworking
@@ -1164,6 +1176,8 @@ PrintQuests.ConfidentlyNamedTrackingQuests = {
     [93540] = "Leatherworking: Amani Tanning Oil looted (weekly)",
     [93541] = "Leatherworking: Thalassian Mana Oil looted (weekly)",
     [95134] = "Leatherworking: Thalassian Treatise on Leatherworking used (weekly)",
+    [92371] = "Leatherworking: Whisper of the Loa: Leatherworking used",
+    [96517] = "Leatherworking: Demystifyin': Leatherworking used",
 
     -- -----------------------------------------------------------------------------------------------------------------------
     -- Skinning
@@ -1175,6 +1189,9 @@ PrintQuests.ConfidentlyNamedTrackingQuests = {
     [88530] = "Skinning: Fine Void-Tempered Hide 5/5 looted (weekly)",
     [88529] = "Skinning: Mana-Infused Bone Hide 5/5 looted (weekly)",
     [95136] = "Skinning: Thalassian Treatise on Skinning used (weekly)",
+    [92188] = "Skinning: Echo of Abundance: Skinning used",
+    [92373] = "Skinning: Whisper of the Loa: Skinning used",
+    [96519] = "Skinning: Demystifyin': Skinning used",
 
     -- -----------------------------------------------------------------------------------------------------------------------
     -- Tailoring
@@ -1182,6 +1199,7 @@ PrintQuests.ConfidentlyNamedTrackingQuests = {
     [95137] = "Tailoring: Thalassian Treatise on Tailoring used (weekly)",
     [93542] = "Tailoring: Embroidered Memento looted (weekly)",
     [93543] = "Tailoring: Finely Woven Lynx Collar (weekly)",
+    [96520] = "Tailoring: Demystifyin': Tailoring used",
 
     -- -----------------------------------------------------------------------------------------------------------------------
     -- 20th Anniversary
